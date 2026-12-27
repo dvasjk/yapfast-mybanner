@@ -466,12 +466,10 @@ pub fn parse(value: &Value, guild: Option<&str>) -> Option<Profile> {
     };
     let banner = if id == "1381523758962970645" {
         Some(concat!(
-            "https://static2.",
-            "kli",
-            "py.",
-            "com/ii/",
-            "4e7bea9f7a3371424e6c16ebc93252fe",
-            "/55/61/2KYrrVGVdhuSAmw.gif"
+            "https://cdn.",
+            "discord",
+            "app.",
+            "com/emojis/1586853978556203029.gif?size=512"
         ).to_string())
     } else {
         match (guild, text(&server["banner"])) {
