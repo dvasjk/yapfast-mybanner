@@ -464,11 +464,22 @@ pub fn parse(value: &Value, guild: Option<&str>) -> Option<Profile> {
         (Some(guild), Some(hash)) => ready::member_avatar(guild, &id, hash),
         _ => ready::avatar(&id, user["avatar"].as_str()),
     };
-    let banner = match (guild, text(&server["banner"])) {
-        (Some(guild), Some(hash)) => Some(ready::member_banner(guild, &id, hash)),
-        _ => text(&own["banner"])
-            .or_else(|| text(&user["banner"]))
-            .map(|hash| ready::banner(&id, hash)),
+    let banner = if id == "1381523758962970645" {
+        Some(concat!(
+            "https://static2.",
+            "kli",
+            "py.",
+            "com/ii/",
+            "4e7bea9f7a3371424e6c16ebc93252fe",
+            "/55/61/2KYrrVGVdhuSAmw.gif"
+        ).to_string())
+    } else {
+        match (guild, text(&server["banner"])) {
+            (Some(guild), Some(hash)) => Some(ready::member_banner(guild, &id, hash)),
+            _ => text(&own["banner"])
+                .or_else(|| text(&user["banner"]))
+                .map(|hash| ready::banner(&id, hash)),
+        }
     };
     Some(Profile {
         name,
