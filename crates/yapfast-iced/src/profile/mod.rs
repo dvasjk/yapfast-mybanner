@@ -1060,7 +1060,9 @@ pub fn profile_pictures(ctx: crate::ctx::Ctx<'_>) -> Vec<String> {
         urls.extend(cosmetic::frame_pictures(state, shown));
         let banner = profile.banner.as_deref();
         urls.extend(banner.map(str::to_owned));
-        urls.extend(banner.and_then(chat::moving_banner));
+    urls.extend(banner.and_then(|u| {
+        chat::moving_banner(u).or_else(|| u.contains("passthrough=true").then(|| u.to_owned()))
+    }));
         urls.extend(
             cosmetics
                 .tag(profile.tag.as_ref())
