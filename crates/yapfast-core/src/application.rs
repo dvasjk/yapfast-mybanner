@@ -4250,9 +4250,9 @@ impl Application {
         self.effect_pictures.retain(|url| {
             let shown = views().any(|view| {
                 let profile = &view.profile;
-                let banner = state.cosmetics.background(profile.banner.as_deref());
+                let banner = profile.banner.as_deref();
                 banner == Some(url.as_str())
-                    || (url.contains(".gif?")
+                    || ((url.contains(".gif?") || url.contains("catbox.moe"))
                         && banner.and_then(chat::moving_banner).as_ref() == Some(url))
                     || profile.frame.iter().any(|layer| layer.src == *url)
                     || profile
