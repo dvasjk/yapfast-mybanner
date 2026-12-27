@@ -1013,7 +1013,7 @@ pub fn profile_pictures(ctx: crate::ctx::Ctx<'_>) -> Vec<String> {
     let mut urls = crate::profile::editor::editor_pictures(ctx);
     if let Some((_, shown)) = &ctx.profiles.account {
         let profile = shown.look.profile();
-        urls.extend(cosmetics.background(profile.banner.clone()));
+        urls.extend(profile.banner.clone());
         urls.extend(cosmetic::frame_pictures(state, shown));
         urls.extend(cosmetic::effect_pictures(
             state,
@@ -1058,7 +1058,7 @@ pub fn profile_pictures(ctx: crate::ctx::Ctx<'_>) -> Vec<String> {
         }
         urls.extend(cosmetic::effect_pictures(state, shown, pointed));
         urls.extend(cosmetic::frame_pictures(state, shown));
-        let banner = cosmetics.background(profile.banner.as_deref());
+        let banner = profile.banner.as_deref();
         urls.extend(banner.map(str::to_owned));
         urls.extend(banner.and_then(chat::moving_banner));
         urls.extend(
