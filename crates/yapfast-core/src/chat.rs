@@ -1001,6 +1001,9 @@ pub fn is_frame_layer(url: &str) -> bool {
 /// The address of a banner's moving version: Discord's moving pictures have
 /// hashes that start with `a_`, and come as GIFs.
 pub fn moving_banner(url: &str) -> Option<String> {
+    if url.contains("catbox.moe") {
+        return Some(url.to_owned());
+    }
     let (start, end) = url.split_once(".png?")?;
     let hash = start.rsplit('/').next()?;
     hash.starts_with("a_").then(|| format!("{start}.gif?{end}"))
